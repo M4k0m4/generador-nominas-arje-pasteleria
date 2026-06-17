@@ -100,7 +100,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       expiresAt: Date.now() + SESSION_DURATION
     };
 
-    // Save session to localStorage
+    // Save session for the current browser session only
     try {
       LocalStorageService.set(SESSION_KEY, session);
     } catch (error) {
@@ -114,7 +114,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   logout: () => {
-    // Clear session from localStorage
+    // Clear session from session-scoped storage
     LocalStorageService.remove(SESSION_KEY);
 
     // Clear state

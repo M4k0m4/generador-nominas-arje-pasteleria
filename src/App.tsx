@@ -12,6 +12,7 @@ import { Audit } from './components/Audit';
 import { Toaster } from './components/ui/sonner';
 import { Menu, Moon, Sun } from 'lucide-react';
 import { ModuleId, Permission } from './types';
+import { LocalStorageService } from './lib/localStorage';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -19,7 +20,7 @@ const THEME_STORAGE_KEY = 'arje_theme';
 
 function getStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
-  return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  return sessionStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
 }
 
 function applyTheme(theme: ThemeMode) {
@@ -50,8 +51,12 @@ export default function App() {
 
   const setTheme = React.useCallback((nextTheme: ThemeMode) => {
     setThemeState(nextTheme);
-    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    sessionStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     applyTheme(nextTheme);
+  }, []);
+
+  useEffect(() => {
+    LocalStorageService.clearLegacyPersistentData();
   }, []);
 
   useEffect(() => {

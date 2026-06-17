@@ -213,7 +213,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       empleados: [...state.empleados, newEmpleado],
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'create',
@@ -237,7 +237,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       ),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     const after = get().empleados.find((emp) => emp.id === id);
     get().addAuditLog({
@@ -260,7 +260,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       empleados: state.empleados.filter((emp) => emp.id !== id),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'delete',
@@ -366,7 +366,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       asistencias: [...state.asistencias, newAsistencia],
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'create',
@@ -390,7 +390,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       ),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     const after = get().asistencias.find((ast) => ast.id === id);
     get().addAuditLog({
@@ -413,7 +413,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       asistencias: state.asistencias.filter((ast) => ast.id !== id),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'delete',
@@ -516,7 +516,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       nominas: [...state.nominas, newNomina],
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'create',
@@ -540,7 +540,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       ),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     const after = get().nominas.find((nom) => nom.id === id);
     get().addAuditLog({
@@ -563,7 +563,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       nominas: state.nominas.filter((nom) => nom.id !== id),
     }));
 
-    // Persist to localStorage
+    // Persist for the current browser session only
     get().saveToStorage();
     get().addAuditLog({
       action: 'delete',
@@ -627,7 +627,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
       set({ empleados, asistencias, nominas, auditLogs, attendanceStatuses });
 
-      console.log('Data loaded from localStorage:', {
+      console.log('Data loaded from session storage:', {
         tenantId,
         empleados: empleados.length,
         asistencias: asistencias.length,
@@ -636,7 +636,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         attendanceStatuses: attendanceStatuses.length,
       });
     } catch (error) {
-      console.error('Error loading data from localStorage:', error);
+      console.error('Error loading data from session storage:', error);
     }
   },
 
@@ -654,7 +654,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         [getTenantStorageKey(tenantId, STORAGE_KEYS.ATTENDANCE_STATUSES), state.attendanceStatuses],
       ]);
     } catch (error) {
-      console.error('Error saving data to localStorage:', error);
+      console.error('Error saving data to session storage:', error);
       throw error;
     }
   },

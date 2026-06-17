@@ -91,14 +91,14 @@ export function Payroll() {
 
   const [payrollDrafts, setPayrollDrafts] = useState<PayrollDrafts>(() => {
     try {
-      const stored = localStorage.getItem(PAYROLL_DRAFTS_STORAGE_KEY);
+      const stored = sessionStorage.getItem(PAYROLL_DRAFTS_STORAGE_KEY);
       return stored ? JSON.parse(stored) as PayrollDrafts : {};
     } catch {
       return {};
     }
   });
   const [emitter, setEmitter] = useState<ReceiptEmitter>(() => {
-    const stored = localStorage.getItem(EMITTER_STORAGE_KEY);
+    const stored = sessionStorage.getItem(EMITTER_STORAGE_KEY);
     return stored === 'BIANI SANCHEZ' || stored === 'DANIEL MATUS' ? stored : 'DANIEL MATUS';
   });
 
@@ -113,12 +113,12 @@ export function Payroll() {
   );
 
   useEffect(() => {
-    localStorage.setItem(PAYROLL_DRAFTS_STORAGE_KEY, JSON.stringify(payrollDrafts));
+    sessionStorage.setItem(PAYROLL_DRAFTS_STORAGE_KEY, JSON.stringify(payrollDrafts));
   }, [payrollDrafts]);
 
   const updateEmitter = (nextEmitter: ReceiptEmitter) => {
     setEmitter(nextEmitter);
-    localStorage.setItem(EMITTER_STORAGE_KEY, nextEmitter);
+    sessionStorage.setItem(EMITTER_STORAGE_KEY, nextEmitter);
   };
 
   const getDraft = (draftKey: string) => normalizeDraft(payrollDrafts[draftKey]);
